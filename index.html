@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Burger Menu — TR/EN</title>
+<style>
+:root {
+--primary: #ff4b2b;
+--secondary: #ff9068;
+--text: #222;
+--muted: #777;
+--bg: #fff;
+--card-bg: #f9f9f9;
+}
+
+body {
+margin: 0;
+font-family: "Poppins", sans-serif;
+background: var(--bg);
+color: var(--text);
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 20px;
+border-bottom: 1px solid #eee;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.logo span {
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+font-weight: 600;
+padding: 8px 12px;
+border-radius: 8px;
+}
+
+.lang-switch {
+display: flex;
+gap: 8px;
+}
+
+.lang-switch button {
+border:2px solid #7c7371;
+background: none;
+padding: 5px 6px;
+border-radius:7px ;
+font-weight: 500;
+color: var(--muted);
+cursor: pointer;
+transition: 0.2s;
+}
+
+.lang-switch button.active {
+color: var(--primary);
+}
+
+main {
+padding: 24px;
+}
+
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+}
+
+.menu-card {
+background: var(--card-bg);
+border-radius: 12px;
+padding: 16px;
+text-align: center;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+cursor: pointer;
+}
+
+.menu-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.menu-card img {
+width: 100%;
+height: 160px;
+object-fit: cover;
+border-radius: 10px;
+margin-bottom: 12px;
+}
+
+.menu-card h3 {
+margin: 8px 0 4px;
+font-size: 1.1rem;
+}
+
+.menu-card p {
+color: var(--muted);
+font-size: 0.9rem;
+}
+
+/* Modal */
+.modal {
+display: none;
+position: fixed;
+z-index: 1000;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.5);
+justify-content: center;
+align-items: center;
+}
+
+.modal-content {
+background: #fff;
+padding: 24px;
+border-radius: 12px;
+max-width: 400px;
+width: 90%;
+text-align: center;
+box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+position: relative;
+overflow-y: auto;
+max-height: 80%;
+}
+
+.close {
+position: absolute;
+top: 8px;
+right: 12px;
+cursor: pointer;
+font-size: 30px;
+color: var(--muted);
+}
+
+/* Alt kart stili */
+.modal-card {
+display: flex;
+flex-direction: column;
+align-items: center;
+margin-bottom: 16px;
+background: #f9f9f9;
+border-radius: 10px;
+padding: 10px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.modal-card img {
+width: 90%;
+height: 160px;
+object-fit: cover;
+border-radius: 8px;
+margin-bottom: 8px;
+}
+
+.modal-card h3 {
+margin: 4px 0;
+font-size: 1rem;
+}
+
+.modal-card p {
+font-size: 0.85rem;
+color: var(--muted);
+}
+
+.modal-card p.price
+{color:#ff4b2b;
+font-weight:bold;
+font-size: 0.85rem;}
+
+@media (max-width: 600px) {
+header {
+flex-direction: column;
+gap: 8px;
+}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">
+<span>BG</span>
+<div>Burger Menu</div>
+</div>
+<div class="lang-switch">
+<button onclick="switchLang('en')">EN</button>
+<button class="active" onclick="switchLang('tr')">TR</button>
+</div>
+</header>
+
+<main>
+
+<div class="menu-grid">
+
+<div class="menu-card" onclick="openModal('classic')">
+<img src="cheeseburger.avif" alt="Classic Burger">
+<h3 data-en="Classics" data-tr="Klasikler">Classics</h3>
+<p data-en="Our most loved burgers" data-tr="En sevilen burgerlar ">Our most loved burgers</p>
+</div>
+
+<div class="menu-card" onclick="openModal('signature')">
+<img src="hamburger.avif" alt="Signature Burger">
+<h3 data-en="Signature Burgers" data-tr="İmza Burgerler">Signature Burgers</h3>
+<p data-en="Chef’s special creations" data-tr="Şefin özel kompozisyonları">Chef’s special creations</p>
+</div>
+
+<div class="menu-card" onclick="openModal('sides')">
+<img src="patates kizartmasi.avif" alt="Sides">
+<h3 data-en="Sides" data-tr="Yan Ürünler">Sides</h3>
+<p data-en="Perfect with any burger" data-tr="Her burgerin yanında mükemmel">Perfect with any burger</p>
+</div>
+
+<div class="menu-card" onclick="openModal('drinks')">
+<img src="kola.avif" alt="Drinks">
+<h3 data-en="Drinks & Shakes" data-tr="İçecekler & Milkshake">Drinks & Shakes</h3>
+<p data-en="Cool, creamy, refreshing" data-tr="Serinletici ve lezzetli">Cool, creamy, refreshing</p>
+</div>
+
+</div>
+
+</main>
+
+<!-- Dinamik Modal -->
+<div id="dynamicModal" class="modal">
+<div class="modal-content"></div>
+</div>
+
+<script>
+let currentLang = "en";
+
+const menuItems = {
+classic: [
+{ name: { en: "Cheeseburger", tr: "Cheeseburger" }, desc: { en: "Juicy beef with melted cheese and fresh lettuce", tr: "Dana et, eritilmiş peynir ve taze marul" }, img: "cheeseburger.avif", price:{en:"$5.99", tr:"380tl"} },
+{ name: { en: "Homemade Burger", tr: "Ev Yapımı Burger" }, desc: { en: "Homemade patty with special sauce", tr: "Ev yapımı köfte ve özel sos" }, img: "Homemade hamburger.avif", price:{en:"$5", tr:"340tl"} },
+{ name: { en: "Crispy Chicken Burger", tr: "Çıtır Tavuk Burger" }, desc: { en: "Crispy chicken with fresh toppings", tr: "Çıtır tavuk ve taze malzemeler" }, img: "Crispy Chicken Burger.avif", price:{en:"$4.80", tr:"300tl"} },
+],
+signature: [
+{ name: { en: "BBQ Delight", tr: "BBQ Keyfi" }, desc: { en: "Beef patty with BBQ sauce", tr: "BBQ soslu dana köftesi" }, img: "bbq-burger.avif", price:{en:"$5.99", tr:"380tl"} },
+{ name: { en: "Truffle Burger", tr: "Trüf Burger" }, desc: { en: "Gourmet beef with truffle mayo", tr: "Gurme dana ve trüf mayonez" }, img: "truffle burger.avif",price:{en:"$5.99", tr:"380tl"} },
+{ name: { en: "Spicy Inferno", tr: "Acı Inferno" }, desc: { en: "Hot beef with jalapenos", tr: "Acılı dana ve jalapeno" }, img: "spicy burger.avif",price:{en:"$5.99", tr:"380tl"} },
+],
+sides: [
+{ name: { en: "Fries", tr: "Patates Kızartması" }, desc: { en: "Crispy golden fries", tr: "Kıtır altın kızartma" }, img: "patates kizartmasi.avif", price:{en:"$4", tr:"280tl"} },
+{ name: { en: "Onion Rings", tr: "Soğan Halkası" }, desc: { en: "Crunchy onion rings", tr: "Kıtır soğan halkası" }, img: "soganhalkasi.avif", price:{en:"$4", tr:"280tl"} },
+{ name: { en: "Mozzarella Sticks", tr: "Mozzarella Çubuk" }, desc: { en: "Cheesy sticks", tr: "Peynirli çubuklar" }, img: "Mozzarella-Sticks.avif" ,price:{en:"$4", tr:"280tl"} },
+],
+drinks: [
+{ name: { en: "Cola", tr: "Kola" }, desc: { en: "Refreshing soda", tr: "Serinletici gazlı içecek" }, img: "kola.avif",price:{en:"$2", tr:"180tl"} },
+{ name: { en: "Milkshake", tr: "Milkshake" }, desc: { en: "Creamy milkshake", tr: "Kremalı milkshake" }, img: "kirazli_milkshake.avif",price:{en:"$2", tr:"180tl"} },
+{ name: { en: "Lemonade", tr: "Limonata" }, desc: { en: "Freshly squeezed lemonade", tr: "Taze sıkılmış limonata" }, img: "limonata.avif", price:{en:"$2", tr:"180tl"} },
+]
+};
+
+function switchLang(lang) {
+currentLang = lang;
+document.querySelectorAll("[data-en], [data-tr]").forEach(el => {
+el.textContent = el.getAttribute(`data-${lang}`);
+});
+document.querySelectorAll(".lang-switch button").forEach(btn => btn.classList.remove("active"));
+document.querySelector(`.lang-switch button[onclick="switchLang('${lang}')"]`).classList.add("active");
+}
+
+function openModal(category) {
+const modal = document.getElementById("dynamicModal");
+const content = modal.querySelector(".modal-content");
+content.innerHTML = `<span class="close" onclick="closeModal('dynamicModal')">&times;</span>`;
+menuItems[category].forEach(item => {
+content.innerHTML += `
+<div class="modal-card">
+<img src="${item.img}" alt="${item.name[currentLang]}">
+<h3>${item.name[currentLang]}</h3>
+<p>${item.desc[currentLang]}</p>
+<p class="price">${item.price[currentLang]}</p>
+</div>
+`;
+});
+modal.style.display = "flex";
+}
+
+function closeModal(id) {
+document.getElementById(id).style.display = "none";
+}
+
+switchLang('tr')
+
+window.onclick = function(event) {
+const modal = document.getElementById("dynamicModal");
+if(event.target === modal) modal.style.display = "none";
+};
+</script>
+</body>
+</html>
